@@ -1,0 +1,582 @@
+/* ============================================
+   KEITH HARING — Supreme-Inspired Stylesheet
+   ============================================ */
+
+/* Reset & Base */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --red: #e21a1a;
+  --white: #ffffff;
+  --black: #000000;
+  --off-white: #f5f5f5;
+  --grey: #888888;
+  --dark-grey: #1a1a1a;
+  --font-main: 'Futura', 'Trebuchet MS', Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--white);
+  color: var(--black);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ============================================
+   HEADER / NAV — Supreme Style
+   ============================================ */
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: var(--white);
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Box Logo — Supreme Style */
+.box-logo {
+  background: var(--red);
+  padding: 6px 16px;
+  display: inline-block;
+}
+
+.box-logo h1 {
+  font-size: 20px;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.box-logo:hover {
+  opacity: 0.85;
+}
+
+/* Navigation */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+nav ul li a {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--black);
+  position: relative;
+  padding-bottom: 2px;
+}
+
+nav ul li a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--red);
+  transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after,
+nav ul li a.active::after {
+  width: 100%;
+}
+
+nav ul li a:hover {
+  color: var(--red);
+}
+
+/* Mobile Nav Toggle */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--black);
+  margin: 5px 0;
+  transition: all 0.3s ease;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+
+.hero {
+  margin-top: 60px;
+  height: 85vh;
+  min-height: 500px;
+  background: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.4;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: var(--white);
+  padding: 0 24px;
+}
+
+.hero-content .box-logo-large {
+  background: var(--red);
+  padding: 12px 32px;
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
+.hero-content .box-logo-large h2 {
+  font-size: 48px;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  line-height: 1;
+}
+
+.hero-content .hero-tagline {
+  font-size: 14px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 12px;
+}
+
+.hero-content .hero-dates {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ============================================
+   SECTION GRID — Supreme Category Layout
+   ============================================ */
+
+.section-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+
+.section-grid .section-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 32px;
+  color: var(--black);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.grid-item {
+  position: relative;
+  overflow: hidden;
+  background: var(--off-white);
+  aspect-ratio: 4 / 5;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.grid-item .grid-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.4s ease;
+}
+
+.grid-item:hover .grid-image {
+  transform: scale(1.03);
+}
+
+.grid-item .grid-overlay {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(transparent, rgba(0,0,0,0.85));
+  padding: 32px 20px 20px;
+}
+
+.grid-item .grid-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--white);
+}
+
+.grid-item .grid-sublabel {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,0.6);
+  margin-top: 4px;
+}
+
+/* ============================================
+   TEXT STRIP — Marquee / Announcement Bar
+   ============================================ */
+
+.text-strip {
+  background: var(--red);
+  padding: 10px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.text-strip-inner {
+  display: inline-block;
+  animation: marquee 20s linear infinite;
+}
+
+.text-strip span {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--white);
+  padding: 0 48px;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ============================================
+   CONTENT PAGE STYLES
+   ============================================ */
+
+.page-header {
+  margin-top: 60px;
+  background: var(--black);
+  padding: 80px 24px 60px;
+  text-align: center;
+}
+
+.page-header h2 {
+  font-size: 36px;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--white);
+}
+
+.page-header .page-subtitle {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 12px;
+}
+
+.page-content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 60px 24px;
+}
+
+.page-content h3 {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 40px 0 16px;
+  color: var(--black);
+}
+
+.page-content h3:first-child {
+  margin-top: 0;
+}
+
+.page-content p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.page-content .highlight-box {
+  background: var(--red);
+  color: var(--white);
+  padding: 24px 28px;
+  margin: 32px 0;
+  font-size: 14px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.7;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.page-content blockquote {
+  border-left: 4px solid var(--red);
+  padding: 16px 24px;
+  margin: 24px 0;
+  font-style: italic;
+  color: #555;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ============================================
+   EXHIBITION CARDS
+   ============================================ */
+
+.exhibition-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.exhibition-card {
+  border: 1px solid #e0e0e0;
+  padding: 28px;
+  transition: border-color 0.2s ease;
+}
+
+.exhibition-card:hover {
+  border-color: var(--red);
+}
+
+.exhibition-card .exhibition-status {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--white);
+  background: var(--red);
+  display: inline-block;
+  padding: 3px 10px;
+  margin-bottom: 12px;
+}
+
+.exhibition-card .exhibition-status.upcoming {
+  background: var(--black);
+}
+
+.exhibition-card h4 {
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.exhibition-card .exhibition-venue {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--red);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.exhibition-card .exhibition-dates {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--grey);
+  margin-bottom: 12px;
+}
+
+.exhibition-card .exhibition-desc {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #444;
+}
+
+/* ============================================
+   FOOTER — Supreme Style
+   ============================================ */
+
+footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 40px 24px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.footer-col h4 {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  color: var(--white);
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 8px;
+}
+
+.footer-col ul li a {
+  font-size: 11px;
+  color: var(--grey);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: color 0.2s ease;
+}
+
+.footer-col ul li a:hover {
+  color: var(--white);
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 32px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-bottom p {
+  font-size: 10px;
+  color: var(--grey);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 768px) {
+  .nav-toggle {
+    display: block;
+  }
+
+  nav ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--white);
+    flex-direction: column;
+    padding: 20px 24px;
+    gap: 16px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  nav ul.open {
+    display: flex;
+  }
+
+  .hero-content .box-logo-large h2 {
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+  }
+
+  .header-inner {
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content .box-logo-large h2 {
+    font-size: 22px;
+  }
+
+  .hero-content .hero-tagline {
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+
+  .page-header h2 {
+    font-size: 24px;
+    letter-spacing: 2px;
+  }
+}
